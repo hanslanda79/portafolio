@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import {
   perfil,
   servicios,
@@ -100,7 +101,121 @@ function BotonWhatsApp() {
   )
 }
 
+function Carrusel({ proyecto, onCerrar }) {
+  const fotos = proyecto.imagenes
+  const total = fotos.length
+  const [indice, setIndice] = useState(0)
+  const [toqueInicio, setToqueInicio] = useState(null)
+
+  const anterior = () => setIndice((i) => (i - 1 + total) % total)
+  const siguiente = () => setIndice((i) => (i + 1) % total)
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onCerrar()
+      if (e.key === 'ArrowLeft') setIndice((i) => (i - 1 + total) % total)
+      if (e.key === 'ArrowRight') setIndice((i) => (i + 1) % total)
+    }
+    window.addEventListener('keydown', onKey)
+    const overflowPrevio = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflowPrevio
+    }
+  }, [total, onCerrar])
+
+  const alTerminarToque = (e) => {
+    if (toqueInicio === null) return
+    const diferencia = e.changedTouches[0].clientX - toqueInicio
+    if (Math.abs(diferencia) > 50) {
+      if (diferencia > 0) anterior()
+      else siguiente()
+    }
+    setToqueInicio(null)
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      onClick={onCerrar}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Galería de ${proyecto.titulo}`}
+    >
+      <div
+        className="relative w-full max-w-4xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onCerrar}
+          aria-label="Cerrar"
+          className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-xl text-white transition hover:bg-slate-800"
+        >
+          ✕
+        </button>
+
+        <div
+          className="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900"
+          onTouchStart={(e) => setToqueInicio(e.touches[0].clientX)}
+          onTouchEnd={alTerminarToque}
+        >
+          <img
+            key={indice}
+            src={fotos[indice]}
+            alt={`${proyecto.titulo} - imagen ${indice + 1}`}
+            className="mx-auto max-h-[75vh] w-full object-contain"
+          />
+
+          {total > 1 && (
+            <>
+              <button
+                onClick={anterior}
+                aria-label="Imagen anterior"
+                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/70 text-2xl text-white transition hover:bg-indigo-500"
+              >
+                ‹
+              </button>
+              <button
+                onClick={siguiente}
+                aria-label="Imagen siguiente"
+                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/70 text-2xl text-white transition hover:bg-indigo-500"
+              >
+                ›
+              </button>
+            </>
+          )}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <p className="font-medium text-white">{proyecto.titulo}</p>
+          {total > 1 && (
+            <div className="flex items-center gap-4">
+              <div className="flex gap-2">
+                {fotos.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setIndice(i)}
+                    aria-label={`Ir a la imagen ${i + 1}`}
+                    className={`h-2 rounded-full transition-all ${
+                      i === indice ? 'w-6 bg-indigo-500' : 'w-2 bg-slate-600 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-sm text-slate-400">
+                {indice + 1} / {total}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
+  const [proyectoAbierto, setProyectoAbierto] = useState(null)
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
       <header className="sticky top-0 z-10 border-b border-slate-900 bg-slate-950/80 backdrop-blur">
@@ -169,46 +284,64 @@ export default function App() {
         </Seccion>
 
         <Seccion id="proyectos" titulo="Proyectos">
-          <div className="grid gap-6 sm:grid-cols-2">
-            {proyectos.map((p) => (
-              <article
-                key={p.titulo}
-                className="flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900 transition hover:-translate-y-1 hover:border-indigo-500"
-              >
-                {p.imagen ? (
-                  <img
-                    src={p.imagen}
-                    alt={p.titulo}
-                    className="h-44 w-full object-cover object-top"
-                  />
-                ) : (
-                  <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-indigo-600/40 to-fuchsia-600/40 px-4 text-center text-xl font-semibold text-white">
-                    {p.etiqueta}
-                  </div>
-                )}
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-semibold text-white">{p.titulo}</h3>
-                  <p className="mt-3 flex-1 text-sm text-slate-400">{p.descripcion}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tecnologias.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="mt-5 flex gap-4">
-                       <Enlace href={p.demo}>Ver demo</Enlace>
-                       <Enlace href={p.codigo}>Código</Enlace>
-                       <Enlace href={p.descarga}>Descargar</Enlace>
-                  </div>
-                </div>
-              </article>
-            ))}
+  <div className="grid gap-6 sm:grid-cols-2">
+    {proyectos.map((p) => {
+      const tieneFotos = p.imagenes?.length > 0
+      return (
+        <article
+          key={p.titulo}
+          onClick={tieneFotos ? () => setProyectoAbierto(p) : undefined}
+          onKeyDown={
+            tieneFotos
+              ? (e) => {
+                  if (e.key === 'Enter') setProyectoAbierto(p)
+                }
+              : undefined
+          }
+          role={tieneFotos ? 'button' : undefined}
+          tabIndex={tieneFotos ? 0 : undefined}
+          className={`flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900 transition hover:-translate-y-1 hover:border-indigo-500 ${
+            tieneFotos ? 'cursor-pointer' : ''
+          }`}
+        >
+          {p.imagen ? (
+            <img
+              src={p.imagen}
+              alt={p.titulo}
+              className="h-44 w-full object-cover object-top"
+            />
+          ) : (
+            <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-indigo-600/40 to-fuchsia-600/40 px-4 text-center text-xl font-semibold text-white">
+              {p.etiqueta}
+            </div>
+          )}
+          <div className="flex flex-1 flex-col p-6">
+            <h3 className="text-lg font-semibold text-white">{p.titulo}</h3>
+            <p className="mt-3 flex-1 text-sm text-slate-400">{p.descripcion}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {p.tecnologias.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div
+              className="mt-5 flex gap-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Enlace href={p.demo}>Ver demo</Enlace>
+              <Enlace href={p.codigo}>Código</Enlace>
+              <Enlace href={p.descarga}>Descargar</Enlace>
+            </div>
           </div>
-        </Seccion>
+        </article>
+      )
+    })}
+  </div>
+</Seccion>
 
         <Seccion id="habilidades" titulo="Habilidades">
           <div className="space-y-6">
@@ -327,7 +460,12 @@ export default function App() {
           </div>
         </Seccion>
       </main>
-
+         {proyectoAbierto && (
+            <Carrusel
+                 proyecto={proyectoAbierto}
+                 onCerrar={() => setProyectoAbierto(null)}
+  />
+)}
       <BotonWhatsApp />
 
       <footer className="mx-auto max-w-4xl px-6 py-10 text-sm text-slate-600">
