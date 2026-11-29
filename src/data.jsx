@@ -48,6 +48,16 @@ export const proyectos = [
     demo: '',
     codigo: '',
   },
+    {
+    titulo: 'P2P Widget',
+    etiqueta: 'Aplicación de escritorio',
+    descripcion: 'Widget de escritorio para Windows que muestra en tiempo real los mejores precios de USDT/VES en Binance P2P. Incluye alertas con sonido, gráfica de líneas o velas, estadísticas por hora, filtros iguales a los de la app y un instalador con actualizaciones automáticas.',
+    tecnologias: ['Python', 'Tkinter', 'Requests', 'Pillow', 'Inno Setup'],
+    imagen: '',
+    demo: '',
+    codigo: 'https://github.com/hanslanda79/p2p-widget',
+    descarga: 'https://github.com/hanslanda79/p2p-widget/releases/latest',
+  },
 ]
 
 export const habilidades = {

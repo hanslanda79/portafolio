@@ -200,8 +200,9 @@ export default function App() {
                     ))}
                   </div>
                   <div className="mt-5 flex gap-4">
-                    <Enlace href={p.demo}>Ver demo</Enlace>
-                    <Enlace href={p.codigo}>Código</Enlace>
+                       <Enlace href={p.demo}>Ver demo</Enlace>
+                       <Enlace href={p.codigo}>Código</Enlace>
+                       <Enlace href={p.descarga}>Descargar</Enlace>
                   </div>
                 </div>
               </article>
