@@ -308,7 +308,7 @@ export default function App() {
             <img
               src={p.imagen}
               alt={p.titulo}
-              className="h-44 w-full object-cover object-top"
+              className={`h-44 w-full ${p.ajuste === 'contain' ? 'bg-slate-950 object-contain py-2' : 'object-cover object-top'}`}
             />
           ) : (
             <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-indigo-600/40 to-fuchsia-600/40 px-4 text-center text-xl font-semibold text-white">
