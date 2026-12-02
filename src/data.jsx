@@ -1,9 +1,9 @@
 export const perfil = {
   nombre: 'Jesús Altuve',
-  cargo: 'Desarrollador Web',
-  frase: 'Creo interfaces responsive, claras y bien diseñadas. Combino desarrollo web, diseño y edición de video.',
-  sobreMi: 'Soy desarrollador web con formación en Informática y experiencia en edición de video y diseño. Me gusta convertir ideas en productos útiles, cuidando tanto el código como la parte visual. Aprendo rápido, trabajo bien en equipo y uso herramientas de IA para acelerar mi trabajo.',
-  correo: 'Jesusaltuve@gmail.com',
+  cargo: 'Desarrollador Full Stack',
+  frase: 'Desarrollo aplicaciones web completas: interfaz, servidor y base de datos. Y como también diseño y edito video, cuido que todo se vea y funcione bien.',
+  sobreMi: 'Soy desarrollador full stack con formación en Informática. Construyo aplicaciones web de principio a fin: interfaces responsive con React y Tailwind, APIs con Node.js y Express, bases de datos PostgreSQL y despliegue en Vercel. También tengo experiencia en diseño gráfico y edición de video, lo que me permite cuidar tanto el código como la parte visual. Aprendo rápido, trabajo bien en equipo y uso herramientas de IA para acelerar mi trabajo.',
+  correo: 'jesusaltuve55@gmail.com',
   telefono: '0412-8838017',
   whatsapp: '584128838017',
   ubicacion: 'Nirgua, Yaracuy, Venezuela',
@@ -11,13 +11,13 @@ export const perfil = {
   fotoPosicion: '50% 20%',
   fotoZoom: 1,
   github: 'https://github.com/hanslanda79',
-  linkedin: 'https://www.linkedin.com/in/jesus-altuve-ab30b524a/',
+  linkedin: 'https://www.linkedin.com/in/jesús-altuve/',
 }
 
 export const servicios = [
   {
-    titulo: 'Desarrollo web',
-    descripcion: 'Páginas y aplicaciones responsive, desde la interfaz hasta la lógica, con React, JavaScript y Tailwind CSS.',
+    titulo: 'Desarrollo full stack',
+    descripcion: 'Aplicaciones web completas: interfaz con React y Tailwind, API con Node.js y Express, y base de datos PostgreSQL.',
   },
   {
     titulo: 'Diseño gráfico',
@@ -74,9 +74,9 @@ export const proyectos = [
 ]
 
 export const habilidades = {
-  Frontend: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vue.js', 'Tailwind CSS', 'Diseño responsive'],
-  'Backend y datos': ['SQL / MySQL', 'Python', 'C++', 'Visual Basic'],
-  Herramientas: ['Git', 'GitHub', 'GitLab', 'Visual Studio Code', 'Notion', 'Excel'],
+  'Frontend': ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vue.js', 'Tailwind CSS', 'Diseño responsive'],
+  'Backend y datos': ['Node.js', 'Express', 'PostgreSQL', 'SQL / MySQL', 'APIs REST', 'Python', 'C++', 'Visual Basic'],
+  'Herramientas': ['Git', 'GitHub', 'GitLab', 'Visual Studio Code', 'Notion', 'Excel'],
   'IA y automatización': ['ChatGPT', 'Gemini', 'Claude Code', 'NotebookLM', 'Automatización de procesos'],
   'Diseño y video': ['Premiere Pro', 'CapCut', 'Illustrator', 'Photoshop', 'Canva', 'Motion graphics'],
 }
