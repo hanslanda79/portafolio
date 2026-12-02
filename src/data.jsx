@@ -46,7 +46,7 @@ export const proyectos = [
     descripcion: 'Sistema web que reemplaza la tarjeta física mensual por una tarjeta digital, con dashboard de rendimiento, registro de horas de apoyo y gestión de cuentas por rol.',
     tecnologias: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'Neon', 'Vercel'],
     imagen: '/proyectos/Programadesubsidio-1.png',
-    imagenes: ['/proyectos/Programadesubsidio-1.png, Programadesubsidio-2.png, Programadesubsidio-3.png, Programadesubsidio-4.png'],
+    imagenes: ['/proyectos/Programadesubsidio-1.png', '/proyectos/Programadesubsidio-2.png', '/proyectos/Programadesubsidio-3.png', '/proyectos/Programadesubsidio-4.png'],
     demo: '',
     codigo: '',
   },
